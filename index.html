@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>MAT – Matching And Maths</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <h1><span>MAT</span></h1>
+  <p class="sub">Matching And Maths: ghép gia sư và học sinh môn Toán. Quẹt phải để thích, quẹt trái để bỏ qua; cả hai cùng thích thì ghép đôi thành công.</p>
+
+  <div class="bar" id="bar"></div>
+  <div class="seg" id="roleBox" role="group" aria-label="Vai trò xem thử">
+    <button id="rS" aria-pressed="true">Tôi là học sinh</button>
+    <button id="rT" aria-pressed="false">Tôi là gia sư</button>
+  </div>
+  <div class="lvs" id="lvs" role="group" aria-label="Phân khúc"></div>
+  <div class="prefs">
+    <div><label for="subj">Chuyên đề</label><select id="subj"></select></div>
+    <div><label for="pr"><span id="prLabel"></span>: <span class="price" id="prVal"></span></label>
+      <input type="range" id="pr" min="100" max="500" step="25" value="300"></div>
+  </div>
+
+  <div class="deck" id="deck" aria-live="polite"></div>
+  <div class="acts">
+    <button class="n" id="bn" aria-label="Bỏ qua (phím mũi tên trái)">✕</button>
+    <button class="y" id="by" aria-label="Thích (phím mũi tên phải)">♥</button>
+  </div>
+
+  <h2>Kết quả của bạn</h2>
+  <div class="list" id="list"></div>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="box"><h3 id="mt">Ghép đôi thành công!</h3><p id="mp"></p><button id="mc">Tiếp tục quẹt</button><button class="sec" id="mg">Nhắn tin ngay</button></div>
+</div>
+
+<div class="modal" id="auth" role="dialog" aria-modal="true" aria-labelledby="at">
+  <div class="box a">
+    <h3 id="at">Đăng nhập</h3>
+    <p class="amsg" id="amsg"></p>
+    <div class="seg2"><button type="button" id="tL" aria-pressed="true">Đăng nhập</button><button type="button" id="tR" aria-pressed="false">Đăng ký</button></div>
+    <form id="af" novalidate>
+      <div class="reg"><label for="fn">Họ và tên</label><input id="fn" autocomplete="name"></div>
+      <div><label for="fe">Email</label><input id="fe" type="email" autocomplete="email"></div>
+      <div><label for="fp">Mật khẩu (ít nhất 6 ký tự)</label><input id="fp" type="password" autocomplete="current-password"></div>
+      <div class="reg"><label for="fr">Bạn là</label><select id="fr"><option value="S">Học sinh (hoặc phụ huynh)</option><option value="T">Gia sư</option></select></div>
+      <div class="reg"><label for="fl">Phân khúc</label><select id="fl"></select></div>
+      <p class="err" id="aerr" role="alert"></p>
+      <button class="main" id="asub">Đăng nhập</button>
+      <button type="button" class="ghost" id="acl">Để sau</button>
+    </form>
+    <p class="note">Mật khẩu được mã hóa trước khi lưu trên máy chủ.</p>
+  </div>
+</div>
+
+<div class="modal" id="prof" role="dialog" aria-modal="true" aria-labelledby="pt">
+  <div class="box a">
+    <h3 id="pt">Hồ sơ của tôi</h3>
+    <form id="pf" novalidate>
+      <label for="pn">Họ và tên</label><input id="pn">
+      <label for="pl">Phân khúc</label><select id="pl"></select>
+      <label>Chuyên đề</label><div class="chk" id="pc"></div>
+      <label for="pp" id="ppl"></label><input id="pp" type="number" min="50" max="1000" step="10">
+      <label for="pm">Hình thức</label><select id="pm"><option>Trực tiếp</option><option>Online</option><option>Cả hai</option></select>
+      <label for="pa">Khu vực</label><input id="pa" placeholder="Ví dụ: Hải Châu, Đà Nẵng">
+      <label for="ps">Lịch rảnh</label><input id="ps" placeholder="Ví dụ: Tối 2-4-6">
+      <label for="pg" id="pgl"></label><input id="pg">
+      <label for="pb" id="pbl"></label><textarea id="pb" rows="4"></textarea>
+      <p class="err" id="perr" role="alert"></p>
+      <button class="main">Lưu hồ sơ</button>
+      <button type="button" class="ghost" id="pcl">Đóng</button>
+    </form>
+  </div>
+</div>
+<div class="modal" id="chat" role="dialog" aria-modal="true" aria-labelledby="ct">
+  <div class="box a">
+    <h3 id="ct"></h3><p class="amsg" id="cs"></p>
+    <div class="msgs" id="msgs" aria-live="polite"></div>
+    <div class="cin"><input id="ci" placeholder="Nhập tin nhắn" aria-label="Tin nhắn" autocomplete="off"><button type="button" id="csend">Gửi</button></div>
+    <button type="button" class="ghost" id="ccl">Đóng</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
